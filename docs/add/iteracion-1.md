@@ -3,8 +3,8 @@
 ## Datos del equipo
 
 - **Proyecto:** Nowst — API de reservas de espacios de estudio.
-- **Integrantes:** equipo Nowst (completar nombres oficiales).
-- **Repositorio y rama/commit:** https://github.com/ChristianLo30/Nowst — `main`; referencia de partida del ZIP: `bee5d78fefe16ec13a965ed2278fbb9bf4c8870e`. Commit de entrega por generar.
+- **Integrantes:** Yo nomas, Christian Lopez Montezuma.
+- **Repositorio y rama/commit:** https://github.com/ChristianLo30/Nowst  — rama `main`.
 - **Fecha:** 2026-12-09.
 - **Iteración:** 1.
 - **Módulo o elemento seleccionado:** confirmación de reservas, actualmente en `NowstService`.
@@ -17,7 +17,7 @@ Refinar el flujo de creación de reservas para concentrar la validación y confi
 
 - **ID y nombre:** [QA-06 — Confiabilidad: prevención de reservas superpuestas](../criterio-3/drivers-referencia.md).
 - **Tipo:** atributo de calidad.
-- **Fuente:** Criterio 1, caso de uso CU-03 y regla R-02; trazado en la bitácora del Criterio 2. Contrastar el árbol original antes de entregar.
+- **Fuente:** Criterio 1, Parte 2: escenarios de calidad y árbol de utilidad de Nowst. Driver QA-06, relacionado con el caso de uso CU-03 y la regla R-02.
 - **Prioridad e importancia:** P1. Dos confirmaciones incompatibles comprometen la utilidad del servicio y la confianza de los estudiantes.
 - **Riesgo o incertidumbre:** que dos peticiones lean una disponibilidad anterior a la escritura, que existan rutas alternativas que omitan el control o que la contención de SQLite cause errores no controlados. La cobertura actual de conflictos es secuencial, no concurrente.
 

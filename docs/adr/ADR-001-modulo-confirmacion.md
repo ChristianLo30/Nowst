@@ -2,7 +2,7 @@
 
 - **Estado:** propuesta.
 - **Fecha:** 2026-12-09.
-- **Responsables:** equipo Nowst (por validar).
+- **Responsables:** Christian L
 - **Iteración ADD:** [iteración 1](../add/iteracion-1.md).
 - **Módulos:** aplicación, presentación, confirmación de reservas.
 - **Drivers:** [QA-06, CU-03, R-02](../criterio-3/drivers-referencia.md).

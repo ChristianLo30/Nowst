@@ -1,6 +1,7 @@
 # Análisis del grafo de dependencias — estado actual
 
-El grafo preliminar se obtuvo de los imports estáticos de los cinco archivos de `src/` del ZIP Nowst, no de dependency-cruiser. Se adjunta DOT y SVG preliminares; para la evidencia final, ejecutar la herramienta docente desde la raíz y generar `docs/dependency-graph.dot` y su exportación Graphviz. La flecha A → B significa que A importa B, no el orden de ejecución.
+El grafo preliminar se obtuvo de los imports estáticos de los cinco archivos de `src/` del proyecto Nowst. Posteriormente, se generó el grafo definitivo mediante Dependency Cruiser y se exportó a formato SVG utilizando Graphviz 16.1.1. La flecha A → B significa que A importa B, no el orden de ejecución.
+
 
 ## Hallazgos
 
@@ -17,5 +18,9 @@ El cliente `public/script.js` usa HTTP, no imports de `src`; queda fuera del alc
 ## Evidencia disponible y pendiente
 
 - [Grafo preliminar SVG](dependency-graph-preliminar.svg) y [fuente DOT](dependency-graph-preliminar.dot).
-- Pruebas del ZIP ejecutadas en Node.js 22.16.0: 5 aprobadas, 0 fallidas. No se ejecutó la prueba de 100 rondas concurrentes.
-- Se ejecutó Dependency Cruiser sobre el directorio src del proyecto Nowst. Se analizaron 10 módulos y 10 dependencias, sin detectar infracciones de las reglas arquitectónicas configuradas. El grafo de dependencias fue generado en formato DOT y exportado a SVG mediante Graphviz 16.1.1.
+- [Grafo definitivo SVG](../dependency-graph-graphviz.svg).
+- [Grafo definitivo DOT](../dependency-graph.dot).
+- Pruebas funcionales ejecutadas mediante `npm test` el 14 de diciembre de 2026: 5 aprobadas y 0 fallidas.
+- Se ejecutó Dependency Cruiser sobre el directorio `src` del proyecto Nowst. Se analizaron 10 módulos y 10 dependencias, sin detectar infracciones de las reglas arquitectónicas configuradas.
+- El grafo de dependencias fue generado en formato DOT y exportado a SVG mediante Graphviz 16.1.1.
+- La prueba de 100 rondas concurrentes correspondiente a QA-06 queda pendiente para la validación del módulo propuesto en la primera iteración ADD.

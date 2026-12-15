@@ -2,7 +2,7 @@
 
 - **Estado:** propuesta.
 - **Fecha:** 2026-12-09.
-- **Responsables:** equipo Nowst (por validar).
+- **Responsables:** Christian López Montezuma.
 - **Iteración ADD:** [iteración 1](../add/iteracion-1.md).
 - **Módulos:** confirmación, reglas de negocio y persistencia.
 - **Drivers:** [QA-06, QA-07, R-01, R-03, R-04](../criterio-3/drivers-referencia.md).
