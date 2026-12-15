@@ -1,0 +1,26 @@
+digraph Nowst {
+rankdir=LR;
+graph [label="Nowst | Imports estáticos del código actual (preliminar)", labelloc=t, fontname="Arial", fontsize=16];
+node [shape=box, style="rounded,filled", fontname="Arial", fillcolor="#e6f0fa", color="#37658d"];
+edge [color="#52718c"];
+"src/app.js" [label="src/app.js"];
+"src/application/NowstService.js" [label="src/application/NowstService.js"];
+"src/persistence/NowstRepository.js" [label="src/persistence/NowstRepository.js"];
+"src/presentation/routes.js" [label="src/presentation/routes.js"];
+"src/server.js" [label="src/server.js"];
+"express" [fillcolor="#f2f2f2", color="#888888"];
+"node:crypto" [fillcolor="#f2f2f2", color="#888888"];
+"node:fs" [fillcolor="#f2f2f2", color="#888888"];
+"node:path" [fillcolor="#f2f2f2", color="#888888"];
+"node:sqlite" [fillcolor="#f2f2f2", color="#888888"];
+"src/app.js" -> "express";
+"src/app.js" -> "src/presentation/routes.js";
+"src/app.js" -> "src/application/NowstService.js";
+"src/application/NowstService.js" -> "node:crypto";
+"src/persistence/NowstRepository.js" -> "node:sqlite";
+"src/persistence/NowstRepository.js" -> "node:fs";
+"src/persistence/NowstRepository.js" -> "node:path";
+"src/presentation/routes.js" -> "express";
+"src/server.js" -> "src/app.js";
+"src/server.js" -> "src/persistence/NowstRepository.js";
+}

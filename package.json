@@ -10,9 +10,14 @@
   "scripts": {
     "dev": "node --env-file=.env src/server.js",
     "start": "node --env-file=.env src/server.js",
-    "test": "node --test tests/nowst.test.js"
+    "test": "node --test tests/nowst.test.js",
+    "architecture:check": "depcruise --validate .dependency-cruiser.cjs src",
+    "architecture:graph": "depcruise --output-type dot src > docs/dependency-graph.dot"
   },
   "dependencies": {
     "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "dependency-cruiser": "^18.9.0"
   }
 }

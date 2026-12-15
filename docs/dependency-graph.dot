@@ -1,0 +1,26 @@
+strict digraph "dependency-cruiser output"{
+    rankdir="LR" splines="true" overlap="false" nodesep="0.16" ranksep="0.18" fontname="Helvetica-bold" fontsize="9" style="rounded,bold,filled" fillcolor="#ffffff" compound="true"
+    node [shape="box" style="rounded, filled" height="0.2" color="black" fillcolor="#ffffcc" fontcolor="black" fontname="Helvetica" fontsize="9"]
+    edge [arrowhead="normal" arrowsize="0.6" penwidth="2.0" color="#00000033" fontname="Helvetica" fontsize="9"]
+
+    "crypto" [label=<crypto> tooltip="crypto" URL="https://nodejs.org/api/crypto.html" color="grey" fontcolor="grey"]
+    "fs" [label=<fs> tooltip="fs" URL="https://nodejs.org/api/fs.html" color="grey" fontcolor="grey"]
+    "node:sqlite" [label=<node:sqlite> tooltip="node:sqlite" URL="https://nodejs.org/api/node:sqlite.html" color="grey" fontcolor="grey"]
+    subgraph "cluster_node_modules" {label="node_modules" subgraph "cluster_node_modules/express" {label="express" "node_modules/express/index.js" [label=<index.js> tooltip="index.js" URL="https://www.npmjs.com/package/express" shape="folder" fillcolor="#c40b0a1a" fontcolor="#c40b0a"] } }
+    "path" [label=<path> tooltip="path" URL="https://nodejs.org/api/path.html" color="grey" fontcolor="grey"]
+    subgraph "cluster_src" {label="src" "src/app.js" [label=<app.js> tooltip="app.js" URL="src/app.js" ] }
+    "src/app.js" -> "src/application/NowstService.js"
+    "src/app.js" -> "src/presentation/routes.js"
+    "src/app.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/application" {label="application" "src/application/NowstService.js" [label=<NowstService.js> tooltip="NowstService.js" URL="src/application/NowstService.js" ] } }
+    "src/application/NowstService.js" -> "crypto" [style="dashed" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/persistence" {label="persistence" "src/persistence/NowstRepository.js" [label=<NowstRepository.js> tooltip="NowstRepository.js" URL="src/persistence/NowstRepository.js" ] } }
+    "src/persistence/NowstRepository.js" -> "fs" [style="dashed" penwidth="1.0"]
+    "src/persistence/NowstRepository.js" -> "node:sqlite" [style="dashed" penwidth="1.0"]
+    "src/persistence/NowstRepository.js" -> "path" [style="dashed" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/presentation" {label="presentation" "src/presentation/routes.js" [label=<routes.js> tooltip="routes.js" URL="src/presentation/routes.js" ] } }
+    "src/presentation/routes.js" -> "node_modules/express/index.js" [penwidth="1.0"]
+    subgraph "cluster_src" {label="src" "src/server.js" [label=<server.js> tooltip="server.js" URL="src/server.js" ] }
+    "src/server.js" -> "src/app.js"
+    "src/server.js" -> "src/persistence/NowstRepository.js"
+}
